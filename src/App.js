@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { useState } from "react";
 
+
+
+
+var d=new Date();    
+var clock=d.getHours()+":"+d.getMinutes()+":"+d.getSeconds();
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+setInterval(gettime,1000);
+const [time,setTime]=useState(clock);
+function gettime(){
+d=new Date();    
+clock=d.getHours()+":"+d.getMinutes()+":"+d.getSeconds();
+setTime(clock)
 }
+    return(
+        <div className="button">
+          <h1>{time}</h1>
+            <button onClick={(gettime)}
+            >Get Time</button>
+        </div>
+    )
+}
+
 
 export default App;
